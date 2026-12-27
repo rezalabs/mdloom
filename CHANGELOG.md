@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-27
+
+### Fixed
+
+- GitHub Actions checks and release validation run on the supported Ubuntu 24.04 runner.
+
 ## [0.1.0] - 2026-12-27
 
 First release.
@@ -35,6 +41,8 @@ First release.
 - Bundled fonts, so the app requests nothing from other sites
 - Deployment to GitHub Pages through GitHub Actions
 
-[Unreleased]: https://github.com/rezalabs/mdloom/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/rezalabs/mdloom/compare/v0.1.1...HEAD
+
+[0.1.1]: https://github.com/rezalabs/mdloom/tree/v0.1.1
 
 [0.1.0]: https://github.com/rezalabs/mdloom/tree/v0.1.0
