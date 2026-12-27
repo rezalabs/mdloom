@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#2D5016" />
+		<script>
+			/* Runs before first paint so returning visitors never see a flash of the default look. */
+			(function () {
+				var root = document.documentElement;
+				var saved = {};
+				try {
+					saved = JSON.parse(localStorage.getItem("mdloom:settings")) || {};
+				} catch (_error) {
+					saved = {};
+				}
+				var prefers = function (query) {
+					return window.matchMedia("(" + query + ")").matches;
+				};
+				var follow = saved.theme !== "light" && saved.theme !== "dark";
+				var dark = follow ? prefers("prefers-color-scheme: dark") : saved.theme === "dark";
+				var reduced = saved.reduceMotion === true || prefers("prefers-reduced-motion: reduce");
+				root.dataset.theme = dark ? "dark" : "light";
+				root.dataset.color = saved.color || "forest";
+				root.dataset.motion = reduced ? "reduced" : "full";
+				root.dataset.startView = saved.viewMode || "split";
+			})();
+		</script>
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

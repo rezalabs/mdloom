@@ -1,0 +1,54 @@
+{
+    "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+    "assist": {
+        "enabled": false
+    },
+    "linter": {
+        "enabled": false
+    },
+    "formatter": {
+        "enabled": true,
+        "formatWithErrors": false,
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineWidth": 100,
+        "lineEnding": "lf"
+    },
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "double",
+            "semicolons": "always",
+            "trailingCommas": "all",
+            "arrowParentheses": "always",
+            "bracketSameLine": false,
+            "bracketSpacing": true,
+            "quoteProperties": "asNeeded"
+        }
+    },
+    "json": {
+        "formatter": {
+            "trailingCommas": "none"
+        }
+    },
+    "css": {
+        "formatter": {
+            "quoteStyle": "double"
+        }
+    },
+    "files": {
+        "includes": [
+            "**",
+            "!!**/node_modules",
+            "!!**/build",
+            "!!**/dist",
+            "!!**/.svelte-kit",
+            "!!**/.pi",
+            "!!**/.git",
+            "!**/*.svelte",
+            "!**/*.md",
+            "!**/*.config.js",
+            "!**/*.config.ts",
+            "!**/*.timestamp-*"
+        ]
+    }
+}

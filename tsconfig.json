@@ -1,0 +1,15 @@
+{
+    "extends": "$app/tsconfig",
+    "compilerOptions": {
+        "sourceMap": true,
+        "strict": true,
+        "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
+        "skipLibCheck": true,
+        "allowJs": true,
+        "checkJs": true,
+        "resolveJsonModule": true
+    },
+    "include": ["src", "*"],
+    "exclude": ["src/service-worker"]
+}

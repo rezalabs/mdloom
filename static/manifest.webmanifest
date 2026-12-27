@@ -1,0 +1,19 @@
+{
+    "name": "MdLoom",
+    "short_name": "MdLoom",
+    "description": "A markdown editor with live preview",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#FAFAF5",
+    "theme_color": "#2D5016",
+    "orientation": "any",
+    "icons": [
+        {
+            "src": "favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ]
+}

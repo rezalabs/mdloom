@@ -1,0 +1,41 @@
+{
+    "extends": ["stylelint-config-standard"],
+    "rules": {
+        "selector-class-pattern": null,
+        "no-descending-specificity": null,
+        "declaration-no-important": true,
+        "alpha-value-notation": "number",
+        "custom-property-pattern": null,
+        "no-duplicate-selectors": null,
+        "declaration-empty-line-before": null,
+        "custom-property-empty-line-before": null,
+        "comment-empty-line-before": null,
+        "color-function-notation": "legacy",
+        "shorthand-property-no-redundant-values": null,
+        "declaration-block-no-redundant-longhand-properties": null,
+        "declaration-block-single-line-max-declarations": null,
+        "font-family-name-quotes": null,
+        "keyframes-name-pattern": null,
+        "media-feature-range-notation": null,
+        "value-keyword-case": [
+            "lower",
+            {
+                "camelCaseSvgKeywords": true
+            }
+        ],
+        "selector-pseudo-class-no-unknown": [
+            true,
+            {
+                "ignorePseudoClasses": ["global"]
+            }
+        ],
+        "color-function-alias-notation": null,
+        "font-family-no-missing-generic-family-keyword": true
+    },
+    "overrides": [
+        {
+            "files": ["**/*.svelte"],
+            "customSyntax": "postcss-html"
+        }
+    ]
+}
