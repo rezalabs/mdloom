@@ -147,6 +147,30 @@ describe("computeStatistics", () => {
         expect(stats.words).toBe(2);
     });
 
+    it("excludes list markers and unchecked task checkboxes from word counts", () => {
+        expect(computeStatistics("- [ ] Check links").words).toBe(2);
+        expect(computeStatistics("- [ ] Check links\n- [ ] Ship it").words).toBe(4);
+    });
+
+    it("keeps word count unchanged when a task is checked", () => {
+        expect(computeStatistics("- [ ] Check links").words).toBe(
+            computeStatistics("- [x] Check links").words,
+        );
+        expect(computeStatistics("- [X] Check links").words).toBe(2);
+    });
+
+    it("excludes ordered and unordered list markers", () => {
+        expect(computeStatistics("* item").words).toBe(1);
+        expect(computeStatistics("+ item").words).toBe(1);
+        expect(computeStatistics("1. item").words).toBe(1);
+        expect(computeStatistics("2) item").words).toBe(1);
+        expect(computeStatistics("  - nested item").words).toBe(2);
+    });
+
+    it("counts a list item with only a checkbox as zero words", () => {
+        expect(computeStatistics("- [ ]").words).toBe(0);
+    });
+
     it("returns one minute at the 224-word boundary", () => {
         const words = Array.from({ length: 224 }, () => "word").join(" ");
         expect(computeStatistics(words).readingTimeMinutes).toBe(1);
