@@ -1,4 +1,15 @@
 import { SAMPLE_CONTENT } from "#lib/stores/editor.js";
+import { isUntitled } from "#lib/utils/document-names.js";
+
+/** Reports whether the open document is blank enough to take a starter in place. */
+export function isBlankDraft(content: string): boolean {
+    return content.trim() === "";
+}
+
+/** Keeps a custom name when filling a blank draft, otherwise uses the starter's free name. */
+export function starterDraftName(currentName: string, suggestedName: string): string {
+    return isUntitled(currentName) ? suggestedName : currentName;
+}
 
 /** A document to begin from instead of a blank page. */
 export interface Starter {

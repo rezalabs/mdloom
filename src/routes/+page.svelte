@@ -64,7 +64,12 @@ import { DEFAULT_FILE_NAME, isUntitled, normalizeFileName } from "#lib/utils/doc
 import { VALID_FILE_EXTENSIONS, validateFileToOpen } from "#lib/utils/file-validation.js";
 import { toggleFullscreen } from "#lib/utils/fullscreen.js";
 import { TOOLBAR_ACTIONS } from "#lib/utils/shortcuts.js";
-import { STARTERS, type Starter } from "#lib/utils/starters.js";
+import {
+    isBlankDraft,
+    STARTERS,
+    type Starter,
+    starterDraftName,
+} from "#lib/utils/starters.js";
 import {
     clearStorage,
     CONTENT_KEY,
@@ -208,7 +213,22 @@ async function handleNewDocument(): Promise<void> {
 
 async function handleStart(starter: Starter): Promise<void> {
     const text = starter.build(new Date().toLocaleDateString("en-CA"));
-    // A blank page becomes the starter; anything else is kept beside it.
+    // A blank page takes the starter in place; anything else is kept beside it.
+    if (isBlankDraft($content)) {
+        const name = starterDraftName($fileName, freeName(starter.fileName));
+        if (name !== $fileName) {
+            fileName.set(name);
+            saveFileName(name);
+        }
+        content.set(text);
+        editorComponent.setContent(text);
+        leader = "editor";
+        persist();
+        mirrorCurrent();
+        await tick();
+        editorComponent.focus();
+        return;
+    }
     await createDocument(freeName(starter.fileName), text);
 }
 
@@ -616,20 +636,25 @@ const FORMAT_COMMANDS: Command[] = TOOLBAR_ACTIONS.map((action) => ({
     run: () => editorComponent.applyToolbarAction(action),
 }));
 
-const STARTER_COMMANDS: Command[] = STARTERS.map((starter) => ({
-    id: `start-${starter.id}`,
-    label: `New from ${starter.label}`,
-    group: "Documents",
-    icon: "new",
-    keywords: `template starter ${starter.hint}`,
-    run: () => handleStart(starter),
-}));
+function starterCommand(starter: Starter, blank: boolean): Command {
+    return {
+        id: `start-${starter.id}`,
+        label: blank
+            ? `Apply ${starter.label} template to this draft`
+            : `New document from ${starter.label}`,
+        group: "Documents",
+        icon: "new",
+        keywords: `template starter ${starter.hint}`,
+        run: () => handleStart(starter),
+    };
+}
 
-const STATIC_COMMANDS = [...BASE_COMMANDS, ...FORMAT_COMMANDS, ...STARTER_COMMANDS];
+const STATIC_COMMANDS = [...BASE_COMMANDS, ...FORMAT_COMMANDS];
 
 $: paletteCommands = $showCommandPalette
     ? [
           ...STATIC_COMMANDS.filter((command) => command.id !== "commands"),
+          ...STARTERS.map((starter) => starterCommand(starter, isBlankDraft($content))),
           ...$documents
               .filter((entry) => entry.id !== $documentId)
               .map((entry) => ({

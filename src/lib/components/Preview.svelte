@@ -23,7 +23,7 @@ const RENDER_DELAY_MS = 150;
 let wrapper: HTMLDivElement;
 let isRendering = false;
 let hasRendered = false;
-let bodyIsEmpty = false;
+let isBlank = false;
 let lineCount = 1;
 let scrollFrame = 0;
 /** Measured lazily and dropped whenever layout may have moved. */
@@ -35,7 +35,7 @@ function scheduleRender(source: string): void {
     const { content: body } = parseFrontmatter(source);
     const lineOffset = countFrontmatterLines(source, body);
     lineCount = source.split("\n").length;
-    bodyIsEmpty = body.trim() === "";
+    isBlank = source.trim() === "";
     isRendering = true;
     renderMarkdownDebounced(
         body,
@@ -212,7 +212,7 @@ onDestroy(() => {
 	role="region"
 	aria-label="Rendered document"
 >
-	{#if hasRendered && bodyIsEmpty}
+	{#if hasRendered && isBlank}
 		<div class="empty">
 			<h2 class="empty-title">Nothing on the loom yet</h2>
 			<p>Start typing, drop a file anywhere, or begin from one of these.</p>
