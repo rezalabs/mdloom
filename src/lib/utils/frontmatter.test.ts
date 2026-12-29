@@ -51,8 +51,18 @@ describe("generateHeadingId", () => {
         expect(generateHeadingId("hello   world")).toBe("hello-world");
     });
 
-    it("strips non-ASCII word characters", () => {
-        expect(generateHeadingId("Café")).toBe("caf");
+    it("preserves accented Unicode letters", () => {
+        expect(generateHeadingId("Café")).toBe("café");
+        expect(generateHeadingId("Résumé")).toBe("résumé");
+    });
+
+    it("preserves non-Latin letters", () => {
+        expect(generateHeadingId("日本語")).toBe("日本語");
+        expect(generateHeadingId("Привет мир")).toBe("привет-мир");
+    });
+
+    it("preserves combining marks in decomposed text", () => {
+        expect(generateHeadingId("Cafe\u0301")).toBe("cafe\u0301");
     });
 
     it("returns empty string for a hyphens-only input", () => {
@@ -454,6 +464,11 @@ describe("extractHeadings", () => {
     it("allocates unique ids for repeated heading text", () => {
         const headings = extractHeadings("# Same\n## Same\n### Same");
         expect(headings.map((h) => h.id)).toEqual(["same", "same-1", "same-2"]);
+    });
+
+    it("allocates unique ids for repeated Unicode headings", () => {
+        const headings = extractHeadings("# 日本語\n## 日本語");
+        expect(headings.map((h) => h.id)).toEqual(["日本語", "日本語-1"]);
     });
 
     it("aligns emoji shortcode heading ids with the rendered emoji text", () => {

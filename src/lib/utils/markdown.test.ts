@@ -22,6 +22,20 @@ describe("renderMarkdown", () => {
         expect(html).toContain('<h2 id="hello">Hello 😄</h2>');
     });
 
+    it("keeps Unicode heading ids and matching anchor links in preview and export", async () => {
+        const source = "# 日本語\n\n## Résumé\n\n[Jump to section](#日本語)";
+
+        for (const html of [
+            await renderMarkdown(source),
+            await renderMarkdown(source, { lineOffset: 0 }),
+        ]) {
+            expect(html).toMatch(/<h1 id="日本語"(?: data-line="\d+")?>日本語<\/h1>/);
+            expect(html).toMatch(/<h2 id="résumé"(?: data-line="\d+")?>Résumé<\/h2>/);
+            const href = html.match(/href="#([^"]+)"/)?.[1] ?? "";
+            expect(decodeURIComponent(href)).toBe("日本語");
+        }
+    });
+
     it("opens external links in a new tab with noopener noreferrer", async () => {
         const html = await renderMarkdown("[docs](https://example.com/page)");
 

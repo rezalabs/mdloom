@@ -2,11 +2,15 @@ import { type Document, parse, parseDocument, stringify } from "yaml";
 import type { HeadingNode } from "#lib/types/index.js";
 import { createFenceState, updateFenceState } from "#lib/utils/code-fence.js";
 
-/** Creates a URL-friendly slug from heading text for anchor link navigation. */
+/**
+ * Creates a URL-friendly slug from heading text for anchor link navigation.
+ * Unicode letters, numbers, and combining marks survive so non-Latin and
+ * accented headings keep usable ids in every language.
+ */
 export function generateHeadingId(text: string): string {
     return text
         .toLowerCase()
-        .replace(/[^\w\s-]/g, "")
+        .replace(/[^\p{L}\p{N}\p{M}_\s-]/gu, "")
         .replace(/\s+/g, "-")
         .replace(/-+/g, "-")
         .replace(/^-|-$/g, "");

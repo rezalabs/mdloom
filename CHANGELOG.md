@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Keep file actions and the save state clear of the document name on narrow screens.
 - Apply document templates to a blank draft without losing its custom name, and label template actions that create a new document.
+- Preserve Unicode letters in heading ids so anchor links scroll in the preview and exported HTML.
 
 ## [0.1.1] - 2026-12-27
 
