@@ -1,6 +1,6 @@
 {
     "name": "mdloom",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "A browser-based markdown editor with live preview, syntax linting, and frontmatter support.",
     "private": true,
     "license": "MIT",
