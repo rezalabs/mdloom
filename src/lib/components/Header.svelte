@@ -95,72 +95,74 @@ $: issues = `${$lintSummary.total} ${$lintSummary.total === 1 ? "issue" : "issue
 		<span class="save-state" class:dirty={$isDirty}>{saveState}</span>
 	</div>
 
-	<div class="tools">
-		<button
-			class="frame-btn"
-			aria-label="Search and replace"
-			aria-expanded={$showSearchReplace}
-			on:click={() => dispatch("toggleSearch")}
-			use:tooltip={{ label: "Find and replace", shortcut: "Ctrl+H" }}
-		>
-			<Icon name="search" />
-		</button>
-		<button
-			class="frame-btn"
-			aria-label="Edit frontmatter"
-			aria-expanded={$showFrontmatterEditor}
-			on:click={() => showFrontmatterEditor.update((v) => !v)}
-			use:tooltip={{ label: "Frontmatter" }}
-		>
-			<Icon name="frontmatter" />
-		</button>
-		<button
-			class="frame-btn"
-			aria-label="Lint results, {issues}"
-			aria-expanded={$showLintPanel}
-			on:click={() => showLintPanel.update((v) => !v)}
-			use:tooltip={{ label: `Checks: ${issues}` }}
-		>
-			<Icon name="checks" />
-			{#if $lintSummary.total > 0}
-				<span class="count" class:errors={$lintSummary.errors > 0}>{$lintSummary.total}</span>
-			{/if}
-		</button>
-	</div>
-
-	<div class="views" role="toolbar" aria-label="View" use:roving>
-		{#each VIEW_MODES as view (view.mode)}
+	<div class="tools-row">
+		<div class="tools">
 			<button
 				class="frame-btn"
-				aria-label="{view.name}, {view.label}"
-				aria-pressed={$viewMode === view.mode}
-				on:click={() => viewMode.set(view.mode)}
-				use:tooltip={{ label: `${view.name}: ${view.label}` }}
+				aria-label="Search and replace"
+				aria-expanded={$showSearchReplace}
+				on:click={() => dispatch("toggleSearch")}
+				use:tooltip={{ label: "Find and replace", shortcut: "Ctrl+H" }}
 			>
-				<Icon name={view.icon} />
-				<span class="view-word">{view.name}</span>
+				<Icon name="search" />
 			</button>
-		{/each}
-	</div>
+			<button
+				class="frame-btn"
+				aria-label="Edit frontmatter"
+				aria-expanded={$showFrontmatterEditor}
+				on:click={() => showFrontmatterEditor.update((v) => !v)}
+				use:tooltip={{ label: "Frontmatter" }}
+			>
+				<Icon name="frontmatter" />
+			</button>
+			<button
+				class="frame-btn"
+				aria-label="Lint results, {issues}"
+				aria-expanded={$showLintPanel}
+				on:click={() => showLintPanel.update((v) => !v)}
+				use:tooltip={{ label: `Checks: ${issues}` }}
+			>
+				<Icon name="checks" />
+				{#if $lintSummary.total > 0}
+					<span class="count" class:errors={$lintSummary.errors > 0}>{$lintSummary.total}</span>
+				{/if}
+			</button>
+		</div>
 
-	<div class="app-tools">
-		<button
-			class="frame-btn"
-			aria-label="All commands"
-			on:click={() => showCommandPalette.set(true)}
-			use:tooltip={{ label: "All commands", shortcut: "F1" }}
-		>
-			<Icon name="command" />
-		</button>
-		<ThemeToggle />
-		<button
-			class="frame-btn"
-			aria-label="Open settings"
-			on:click={() => showSettingsPanel.set(true)}
-			use:tooltip={{ label: "Settings" }}
-		>
-			<Icon name="settings" />
-		</button>
+		<div class="views" role="toolbar" aria-label="View" use:roving>
+			{#each VIEW_MODES as view (view.mode)}
+				<button
+					class="frame-btn"
+					aria-label="{view.name}, {view.label}"
+					aria-pressed={$viewMode === view.mode}
+					on:click={() => viewMode.set(view.mode)}
+					use:tooltip={{ label: `${view.name}: ${view.label}` }}
+				>
+					<Icon name={view.icon} />
+					<span class="view-word">{view.name}</span>
+				</button>
+			{/each}
+		</div>
+
+		<div class="app-tools">
+			<button
+				class="frame-btn"
+				aria-label="All commands"
+				on:click={() => showCommandPalette.set(true)}
+				use:tooltip={{ label: "All commands", shortcut: "F1" }}
+			>
+				<Icon name="command" />
+			</button>
+			<ThemeToggle />
+			<button
+				class="frame-btn"
+				aria-label="Open settings"
+				on:click={() => showSettingsPanel.set(true)}
+				use:tooltip={{ label: "Settings" }}
+			>
+				<Icon name="settings" />
+			</button>
+		</div>
 	</div>
 
 	<div class="files">
@@ -271,6 +273,11 @@ $: issues = `${$lintSummary.total} ${$lintSummary.total === 1 ? "issue" : "issue
 		flex-shrink: 0;
 	}
 
+	/* On wide screens the second-row group joins the header row as plain flex items. */
+	.tools-row {
+		display: contents;
+	}
+
 	.views {
 		padding: 2px;
 		border-radius: calc(var(--radius-control) + 2px);
@@ -317,24 +324,30 @@ $: issues = `${$lintSummary.total} ${$lintSummary.total === 1 ? "issue" : "issue
 
 	@media (max-width: 900px) {
 		.header {
-			flex-wrap: wrap;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
+			grid-template-areas:
+				"document files"
+				"groups groups";
 			gap: var(--space-1) var(--space-2);
 			padding: var(--space-2);
 		}
 
 		.document {
-			flex: 1 1 0;
+			grid-area: document;
 		}
 
-		/* Up beside the name, ahead of the groups that move to the second row. */
+		/* The file actions stay beside the name instead of covering it. */
 		.files {
-			order: 1;
+			grid-area: files;
 		}
 
-		.tools,
-		.views,
-		.app-tools {
-			order: 2;
+		.tools-row {
+			display: flex;
+			grid-area: groups;
+			align-items: center;
+			gap: 2px;
+			min-width: 0;
 		}
 
 		.brand-name {
@@ -350,14 +363,8 @@ $: issues = `${$lintSummary.total} ${$lintSummary.total === 1 ? "issue" : "issue
 			margin-left: 0;
 		}
 
-		/* Forces the remaining groups onto their own row. */
 		.views {
 			margin-right: auto;
-		}
-
-		.files::after {
-			content: "";
-			flex-basis: 100%;
 		}
 	}
 
